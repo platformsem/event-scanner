@@ -1,5 +1,3 @@
-# event-scanner
-QR Scanner for Event System
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -27,19 +25,20 @@ footer{text-align:center;color:#a9a3c8;font-size:11px;padding:12px}
 let scanner=null,locked=false,parentConnected=false,parentOrigin='';
 const statusEl=document.getElementById('status');
 function status(message,type=''){statusEl.className='status '+type;statusEl.textContent=message;}
-function sendReady(){if(window.opener&&!window.opener.closed){window.opener.postMessage({type:'event-qr-scanner-ready'},'*');}}
+function getHost(){if(window.parent&&window.parent!==window)return window.parent;if(window.opener&&!window.opener.closed)return window.opener;return null;}
+function sendReady(){const host=getHost();if(host){host.postMessage({type:'event-qr-scanner-ready'},'*');}}
 window.addEventListener('load',()=>{sendReady();setInterval(sendReady,1200);});
-window.addEventListener('message',e=>{if(e.source!==window.opener)return;if(e.data?.type==='event-qr-parent-ready'){parentConnected=true;parentOrigin=e.origin;status('به سامانه اصلی متصل شدی. دوربین را فعال کن.','good');}if(e.data?.type==='event-qr-result'){locked=false;status(e.data.message||'نتیجه در سامانه بررسی شد.',e.data.ok?'good':'bad');}});
+window.addEventListener('message',e=>{if(e.source!==getHost())return;if(e.data?.type==='event-qr-parent-ready'){parentConnected=true;parentOrigin=e.origin;status('به سامانه اصلی متصل شدی. دوربین را فعال کن.','good');}if(e.data?.type==='event-qr-result'){locked=false;status(e.data.message||'نتیجه در سامانه بررسی شد.',e.data.ok?'good':'bad');}});
 async function startScanner(){
  if(!window.isSecureContext){status('این صفحه در بستر امن HTTPS اجرا نشده است. آدرس GitHub Pages را با https باز کن.','bad');return;}
  if(!navigator.mediaDevices?.getUserMedia){status('مرورگر دسترسی دوربین را پشتیبانی نمی‌کند؛ صفحه را در Chrome یا Safari اصلی باز کن.','bad');return;}
- if(!window.opener||window.opener.closed){status('این صفحه از داخل سامانه باز نشده است. به سامانه برگرد و دکمه باز کردن اسکنر را بزن.','bad');return;}
+ if(!getHost()){status('این صفحه از داخل سامانه باز نشده است. آن را از بخش کنترل بلیط باز کن.','bad');return;}
  try{
   await stopScanner();locked=false;scanner=new Html5Qrcode('reader');
   await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>{const size=Math.floor(Math.min(w,h)*.72);return {width:size,height:size};},aspectRatio:1.0},async decoded=>{
    if(locked)return;locked=true;status('کد دریافت شد؛ در حال بررسی و ثبت ورود…');
    try{await scanner.pause(true);}catch(e){}
-   window.opener.postMessage({type:'event-qr-scanned',code:String(decoded).trim()},parentOrigin||'*');
+   getHost().postMessage({type:'event-qr-scanned',code:String(decoded).trim()},parentOrigin||'*');
   },()=>{});
   document.getElementById('startBtn').disabled=true;document.getElementById('stopBtn').disabled=false;
   status('دوربین فعال است؛ QR بلیط را مقابل دوربین بگیر.','good');

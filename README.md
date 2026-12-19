@@ -2,48 +2,53 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17152d"><title>اسکنر QR رویداد</title>
+<title>Platform Events | Live Ticket Scanner</title>
 <style>
-:root{color-scheme:dark;--bg:#111025;--panel:#211d3e;--line:#7567c7;--text:#f8f7ff;--muted:#c4bfdc;--accent:#9b83ff;--blue:#55a8ff;--good:#39b7d7;--bad:#ff7896}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#393064 0,transparent 38%),linear-gradient(145deg,#111025,#191631 60%,#10233c);font-family:Tahoma,Arial,sans-serif;color:var(--text);padding:18px}
-main{width:min(100%,620px);margin:0 auto}.card{background:linear-gradient(145deg,#28234a,#19182f);border:1px solid #8f80ef66;border-radius:24px;padding:20px;box-shadow:14px 16px 35px #0007,inset 1px 1px 0 #ffffff18;margin:14px 0}
-h1{font-size:clamp(21px,5vw,29px);margin:0 0 8px}.muted{color:var(--muted);line-height:1.9;font-size:14px}.mark{display:inline-flex;padding:7px 12px;border-radius:99px;background:#8d79ff25;color:#c9bdff;border:1px solid #9d8cff66;font-size:12px;margin-bottom:12px}
-button{width:100%;border:0;border-radius:15px;padding:15px 18px;font-size:16px;font-weight:800;color:white;background:linear-gradient(120deg,#7657ed,#347fda);box-shadow:0 8px 20px #4b45bd55;cursor:pointer;margin-top:10px}button.secondary{background:#ffffff12;border:1px solid #ffffff30;box-shadow:none}button:disabled{opacity:.5;cursor:not-allowed}
-#reader{width:100%;overflow:hidden;border-radius:17px;background:#080812;margin-top:14px;min-height:30px}#reader video{object-fit:cover;border-radius:14px}.status{padding:12px;border-radius:13px;background:#ffffff0d;border:1px solid #ffffff20;margin-top:12px;line-height:1.8;overflow-wrap:anywhere}.status.good{border-color:#39b7d788;background:#39b7d71c}.status.bad{border-color:#ff789688;background:#ff78961c}
-footer{text-align:center;color:#a9a3c8;font-size:11px;padding:12px}
-@media(max-width:420px){body{padding:10px}.card{padding:15px;border-radius:19px}button{padding:14px}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box}body{margin:0;padding:14px;background:radial-gradient(circle at 15% 0,#243b67,#0a1020 58%);color:#f8fafc;font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}.app{max-width:760px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.brand{font-weight:900;letter-spacing:.4px}.live{font-size:11px;color:#86efac;background:#14532d66;border:1px solid #22c55e66;padding:5px 10px;border-radius:99px}.card{background:linear-gradient(145deg,#1a2944,#111a2e);border:1px solid #344866;border-radius:20px;padding:14px;box-shadow:0 9px 0 #080e1b,0 18px 34px #0005;margin-bottom:14px}.viewer{min-height:245px;background:#070d18;border:1px solid #35445e;border-radius:15px;overflow:hidden;padding:8px}.viewer video{width:100%!important;border-radius:12px;object-fit:cover}button{border:0;border-radius:12px;padding:11px 15px;font:700 14px Vazirmatn;cursor:pointer;background:linear-gradient(135deg,#7c6cff,#4f46e5);color:white;box-shadow:0 4px 0 #312e81}button.secondary{background:#26364f;box-shadow:0 4px 0 #111c30}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.status{padding:10px 12px;border-radius:12px;background:#1e293b;margin-top:12px;color:#cbd5e1;font-size:13px}.status.success{background:#14532d55;border:1px solid #22c55e;color:#bbf7d0}.status.duplicate{background:#713f1255;border:1px solid #eab308;color:#fef08a}.status.error{background:#7f1d1d55;border:1px solid #ef4444;color:#fecaca}.hint{font-size:11px;color:#94a3b8;line-height:1.8;margin:10px 2px 0}
 </style>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-</head><body><main>
-<section class="card"><span class="mark">EVENT CHECK-IN · SECURE CAMERA</span><h1>اسکنر QR بلیط</h1><p class="muted">این صفحه مستقل از سامانه اصلی باز شده است. برای شروع، دکمه زیر را لمس کنید و اجازه استفاده از دوربین را بدهید. دوربین پشت گوشی در اولویت است.</p>
-<button id="startBtn" onclick="startScanner()">📷 شروع دوربین</button><button id="stopBtn" class="secondary" onclick="stopScanner()" disabled>توقف دوربین</button>
-<div id="reader"></div><div id="status" class="status" role="status" aria-live="polite">در انتظار اتصال به سامانه اصلی…</div>
-</section><footer>اتصال امن اسکنر · نتیجه اسکن فقط به زبانه سامانه‌ای که این صفحه را باز کرده ارسال می‌شود.</footer>
+</head>
+<body><main class="app">
+<div class="head"><div class="brand">PLATFORM EVENTS · LIVE SCANNER</div><span class="live">● LIVE</span></div>
+<section class="card"><h3 style="margin:0 0 12px">اسکن زنده بلیت</h3><div id="reader" class="viewer"></div><div class="actions"><button id="startBtn" type="button">فعال‌سازی دوربین</button><button id="stopBtn" class="secondary" type="button">توقف دوربین</button></div><div id="status" class="status" role="status">برای شروع، دکمه فعال‌سازی دوربین را بزنید.</div><p class="hint">دوربین فقط پس از اجازه شما فعال می‌شود. برای اسکن، QR بلیت را داخل کادر قرار دهید. نتیجه نهایی در سامانه اصلی بررسی و ثبت می‌شود.</p></section>
 </main>
 <script>
 'use strict';
-let scanner=null,locked=false,parentConnected=false,parentOrigin='';
+const PARENT_ORIGIN='https://script.google.com'; // اگر سامانه با script.googleusercontent.com باز می‌شود، پایین‌تر از طریق event.source نیز پیام دریافت می‌شود.
+let scanner=null, scanning=false, waiting=false, lastCode='', lastAt=0;
 const statusEl=document.getElementById('status');
-function status(message,type=''){statusEl.className='status '+type;statusEl.textContent=message;}
-function getHost(){if(window.parent&&window.parent!==window)return window.parent;if(window.opener&&!window.opener.closed)return window.opener;return null;}
-function sendReady(){const host=getHost();if(host){host.postMessage({type:'event-qr-scanner-ready'},'*');}}
-window.addEventListener('load',()=>{sendReady();setInterval(sendReady,1200);});
-window.addEventListener('message',e=>{if(e.source!==getHost())return;if(e.data?.type==='event-qr-parent-ready'){parentConnected=true;parentOrigin=e.origin;status('به سامانه اصلی متصل شدی. دوربین را فعال کن.','good');}if(e.data?.type==='event-qr-result'){locked=false;status(e.data.message||'نتیجه در سامانه بررسی شد.',e.data.ok?'good':'bad');}});
-async function startScanner(){
- if(!window.isSecureContext){status('این صفحه در بستر امن HTTPS اجرا نشده است. آدرس GitHub Pages را با https باز کن.','bad');return;}
- if(!navigator.mediaDevices?.getUserMedia){status('مرورگر دسترسی دوربین را پشتیبانی نمی‌کند؛ صفحه را در Chrome یا Safari اصلی باز کن.','bad');return;}
- if(!getHost()){status('این صفحه از داخل سامانه باز نشده است. آن را از بخش کنترل بلیط باز کن.','bad');return;}
+function status(text,state=''){statusEl.className='status '+state;statusEl.textContent=text;}
+function send(type,data={}){if(window.parent!==window)window.parent.postMessage({type,...data},'*');}
+async function startCamera(){
+ if(scanning)return;
+ if(!window.Html5Qrcode){status('کتابخانه اسکن بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.','error');return;}
  try{
-  await stopScanner();locked=false;scanner=new Html5Qrcode('reader');
-  await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>{const size=Math.floor(Math.min(w,h)*.72);return {width:size,height:size};},aspectRatio:1.0},async decoded=>{
-   if(locked)return;locked=true;status('کد دریافت شد؛ در حال بررسی و ثبت ورود…');
-   try{await scanner.pause(true);}catch(e){}
-   getHost().postMessage({type:'event-qr-scanned',code:String(decoded).trim()},parentOrigin||'*');
-  },()=>{});
-  document.getElementById('startBtn').disabled=true;document.getElementById('stopBtn').disabled=false;
-  status('دوربین فعال است؛ QR بلیط را مقابل دوربین بگیر.','good');
- }catch(e){let msg='فعال‌سازی دوربین ناموفق بود.';if(e?.name==='NotAllowedError'||e?.name==='PermissionDeniedError')msg='مجوز دوربین رد شده است. مجوز Camera را برای GitHub Pages در تنظیمات مرورگر فعال کن.';else if(e?.name==='NotFoundError')msg='دوربینی روی این دستگاه پیدا نشد.';else if(e?.name==='NotReadableError')msg='دوربین در برنامه دیگری مشغول است؛ برنامه‌های دوربین را ببند و دوباره تلاش کن.';else if(e?.name==='OverconstrainedError')msg='دوربین پشت در دسترس نیست؛ گوشی را دوباره امتحان کن.';status(msg+' ('+(e?.message||e?.name||'unknown')+')','bad');await stopScanner();}
+  if(scanner){try{if(scanner.isScanning)await scanner.stop();await scanner.clear();}catch(e){}}
+  scanner=new Html5Qrcode('reader');
+  await scanner.start({facingMode:'environment'},{fps:12,qrbox:{width:Math.min(270,Math.floor(window.innerWidth*.68)),height:Math.min(270,Math.floor(window.innerWidth*.68))},aspectRatio:1.0},async decoded=>{
+   const now=Date.now();if(waiting||decoded===lastCode&&now-lastAt<2500)return;
+   waiting=true;lastCode=decoded;lastAt=now;status('QR دریافت شد؛ در حال ارسال برای اعتبارسنجی سامانه...');
+   send('event-qr-scanned',{code:decoded});
+  });
+  scanning=true;status('دوربین فعال است؛ QR بلیت را مقابل دوربین بگیرید.','success');
+ }catch(err){scanning=false;status('دوربین فعال نشد. مجوز دوربین را بررسی کنید و صفحه را با HTTPS باز کنید. جزئیات: '+(err?.message||err),'error');}
 }
-async function stopScanner(){if(scanner){try{if(scanner.isScanning)await scanner.stop();}catch(e){}try{await scanner.clear();}catch(e){}scanner=null;}document.getElementById('startBtn').disabled=false;document.getElementById('stopBtn').disabled=true;}
-window.addEventListener('beforeunload',()=>{try{scanner?.stop();}catch(e){}});
+async function stopCamera(){if(scanner){try{if(scanner.isScanning)await scanner.stop();await scanner.clear();}catch(e){}}scanner=null;scanning=false;waiting=false;status('دوربین متوقف شد.');}
+document.getElementById('startBtn').addEventListener('click',startCamera);
+document.getElementById('stopBtn').addEventListener('click',stopCamera);
+window.addEventListener('message',async event=>{
+ if(event.source!==window.parent)return;
+ const msg=event.data||{};
+ if(msg.type==='event-qr-parent-ready'){return;}
+ if(msg.type==='event-qr-start'){await startCamera();return;}
+ if(msg.type==='event-qr-stop'){await stopCamera();return;}
+ if(msg.type==='event-qr-result'){
+  waiting=false;
+  const state=msg.state||'error';
+  status(msg.message||'نتیجه از سامانه دریافت شد.',state);
+  // اسکن بعدی بدون بستن دوربین ممکن است.
+ }
+});
+send('event-qr-scanner-ready');
 </script></body></html>
